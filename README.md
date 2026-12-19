@@ -1,75 +1,118 @@
-# Invitación de boda · Muestra floral 💐
+# Invitación de boda · Muestra 2: Jardín rojo y mármol
 
-**Vista previa:** [jostamht.github.io/Muestra-Invitacion](https://jostamht.github.io/Muestra-Invitacion/)
+Diseño Clásico de JotaPG: un jardín de rosas rojas sobre mármol blanco, con vino profundo y detalles
+dorados. Tiene las mismas partes y en el mismo orden que la Muestra 1 (sobre con sello, música, cuenta
+regresiva, cronograma y confirmación de asistencia en línea); solo cambia el tema.
 
-Esta es una invitación digital de demostración. Quise enseñar cómo podría verse la web de una pareja real: un sobre que se abre con un sello, cuenta regresiva, mapas, música y confirmación de asistencia por WhatsApp, todo en una sola página.
+## El tema
 
-No es una página comercial. Los nombres («Novia» y «Novio»), la fecha (31 de diciembre de 2026), los horarios y las fotos son ficticios.
+- Mármol blanco de fondo (`tema/marmol.jpg`) y vino profundo `#4a0b17` en las secciones oscuras, con dorado `#b8975a`.
+- Rosas: `tema/rosa-ramito.svg` (ramito a color, en el sobre y la portada), `tema/rosa.svg` (la rosa que florece en
+  el cronograma) y `tema/rosa-linea.svg` (íconos dorados). Son ilustraciones propias, igual que la textura de mármol.
+- Letras: Cinzel para los nombres (como grabados en mármol) y Cormorant Garamond para los títulos.
+- Las fotos de muestra son de Unsplash (gratis). En una boda real se reemplazan por las de la pareja.
+- Todo el tema está al final de `styles.css`, en el bloque «TEMA MUESTRA 2».
 
-## El diseño
+La confirmación de asistencia y la lista de invitados viven en [JotaPG](https://github.com/Jostamht/JotaPG),
+no aquí. La invitación solo le pregunta a JotaPG quién es el invitado y le envía su respuesta.
 
-Los colores salen de una referencia de atardecer: azules profundos que se vuelven lavanda y terminan en durazno y rosa.
+## Todo lo que cambia está en `invite.js`
 
-| Color | Código |
-|---|---|
-| Azul profundo | `#3C487C` |
-| Azul lavanda | `#797EBA` |
-| Lavanda suave | `#A7A0C9` |
-| Durazno claro | `#F8D4C4` |
-| Rosa empolvado | `#E5B1B9` |
+Nombres, fecha, fecha límite para confirmar, lugares, familias, cronograma, vestimenta, notas («Ten en cuenta»),
+fotos, regalo, Zoom, vista previa al compartir y la conexión con JotaPG. `index.html` y `app.js` no se tocan para una boda nueva.
 
-De acento, crema `#FFF9F5`, coral `#C87578`, verde salvia `#8A9C90` y dorado suave `#CDA980`.
+```
+invite.js              Los datos de la boda (lo único que se cambia)
+index.html             La estructura de la página (igual para todas las bodas)
+app.js                 Arma la página con los datos de invite.js
+styles.css             Diseño
+fotos/                 Fotos de la pareja (en la plantilla se usan fotos de ejemplo de Unsplash)
+audio/wedding.mp3      Música de fondo
+fonts/                 Tipografías
+marca/                 Logo corto .jpg de JotaPG (el del pie)
+tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que falta o quedó de ejemplo
+calendario.ics         «Añadir a mi calendario» en iPhone, iPad y Mac (lo escribe tools/sincronizar.mjs)
+```
 
-Las flores son una ilustración vectorial propia (`assets/floral-vivo.svg`). Hay movimiento suave en los íconos, un sello que pulsa para invitar a tocarlo y pétalos que caen al abrir el sobre. Si el sistema del visitante pide menos movimiento (`prefers-reduced-motion`), las animaciones se reducen.
+## Hacer una invitación nueva
 
-Las tipografías son Cormorant Garamond, Great Vibes y DM Sans.
+1. **Crear la boda en JotaPG.** Entrar a `jotapg.pages.dev/login` con la clave de administrador y, en
+   `/admin`, usar **Nueva boda**: nombres de la pareja, dirección que tendrá su invitación
+   (por ejemplo `https://juancarla.pages.dev`) y, si ya se sabe, fecha y hora. Salen tres líneas
+   (`lookupUrl`, `rsvpUrl`, `inviteId`) y el mensaje para la pareja con su código.
+2. **Copiar este proyecto** a un repositorio nuevo con el nombre de la pareja.
+3. **Cambiar `invite.js`:** los datos de la boda y las 3 líneas de JotaPG (sección 11).
+   La dirección de `share.siteUrl` debe ser la misma que se puso en `/admin`.
+   **Borrar el bloque DEMO** del final de `invite.js` (hace que la invitación se abra como «Invitado 1»).
+   El logo corto .jpg de JotaPG al final (sección 10) puede quedarse o apagarse con `show: false`.
+4. **Fotos:** subir las de la pareja a `fotos/` y ponerlas en la sección `photos` de `invite.js`
+   (portada, bienvenida, ceremonia, recepción y exactamente 6 para la galería).
+   Si hay código QR para regalos o imagen de mapa, también van en `fotos/`.
+5. **Música:** si la pareja tiene su canción, reemplazar `audio/wedding.mp3` (mismo nombre).
+6. **Correr** `node tools/sincronizar.mjs`. Actualiza la vista previa que sale al compartir el enlace
+   en WhatsApp y el archivo `calendario.ics`, y lista lo que todavía tiene datos de ejemplo o algo que haría fallar la invitación:
+   el ID de Zoom de ejemplo, una fecha sin zona horaria, una galería que no tiene exactamente 6 fotos,
+   archivos de `fotos/` que no existen (ojo con mayúsculas y minúsculas), una dirección `siteUrl` sin `https://`
+   o sin la barra final, y la clave de Turnstile vacía. No debe quedar ningún aviso.
+   Si la fecha (`eventStart`) falta o no es una fecha real (por ejemplo 30 de febrero), sale un ERROR, el programa
+   se detiene y no cambia nada: se corrige `invite.js` y se vuelve a correr.
+   También pone la etiqueta `noindex` para que Google no muestre la invitación en sus resultados (lleva
+   direcciones y la clave de Zoom). Solo la muestra sale en Google, y eso lo decide `demoIndexable` dentro del
+   bloque DEMO: al borrar el bloque, la invitación queda oculta sola. Esto no es una contraseña: quien tenga
+   el enlace sí puede abrirla.
+7. **Probar** abriendo `index.html` desde un servidor local (`python3 -m http.server`), tocando el sello
+   y revisando todas las secciones, en computadora y en celular.
+8. **Publicar:** conectar el repositorio nuevo a Cloudflare Pages (sin comando de build, carpeta de salida
+   la raíz `/`). Revisar en **Deployments** que aparezca el commit nuevo.
+   Después, agregar la dirección de la invitación (sin `https://`) a la lista de Turnstile en Cloudflare
+   (Turnstile → el widget → Hostname Management); `/admin` de JotaPG la muestra lista para copiar. Sin esto
+   nadie puede confirmar.
+9. **Probar la confirmación:** en `/admin` agregar un invitado de prueba, abrir su link personal
+   («Copiar link»), confirmar y ver la respuesta en el panel. Borrar el invitado de prueba.
+10. **Entregar:** en `/admin`, **Copiar mensaje para la pareja** y enviarlo por privado.
 
-## Qué contiene
+## Qué dejar fuera o apagar
 
-1. **El sobre.** Un sello con las iniciales de los novios; al tocarlo se abre la invitación y empieza la música.
-2. **Portada.** Foto grande con los nombres encima, sobre un degradado para que se lean bien.
-3. **Reserva la fecha.** Un calendario del mes con el día de la boda marcado.
-4. **Los padres de los novios.** Cuatro nombres editables.
-5. **Cuenta regresiva** hasta la hora de la ceremonia.
-6. **Ceremonia y recepción.** Cada una con su dirección, su enlace a Google Maps y su mapa incrustado.
-7. **Código de vestimenta.** Separado para mujeres y hombres, con ilustraciones y recomendaciones.
-8. **Cronograma** de cinco momentos: entrada de los novios, vals, cena, corte de torta y despedida.
-9. **Galería** de tres fotos.
-10. **Regalos.** Una nota con un código QR de ejemplo.
-11. **Zoom** para quien no pueda asistir: hora, ID, contraseña y enlace.
-12. **Confirmación por WhatsApp.**
-13. **Cierre** con agradecimiento.
+- Lo de la muestra: borrar el bloque `DEMO` de `invite.js`.
+- El logo .jpg de JotaPG al final: `credit.show: false`.
+- Un lugar que no existe (por ejemplo, ceremonia y recepción en el mismo sitio): `show: false` en `ceremony`
+  o `reception`.
+- Sin Zoom o sin regalo: `show: false` en `zoom` o `gift`.
+- Sin cronograma: `schedule: []` oculta la sección.
+- Sin notas: `notes.items: []` (o `notes.show: false`) oculta «Ten en cuenta».
+- Sin fecha límite: `rsvpDeadline: ''`.
 
-Además, un botón de música siempre visible cambia entre «Reproducir música» y «Pausar música». El audio es `assets/musica.mp3` y se activa al tocar el sello; si el navegador lo bloquea, se puede iniciar desde ese botón.
+## Cosas a tener en cuenta
 
-## Cómo se adapta a otra pareja
+- La invitación está bloqueada (`inert`) hasta que el invitado toca el sello; las pruebas automáticas
+  deben abrirla primero.
+- Cloudflare Pages: después de subir un cambio, revisar que Deployments muestre el commit NUEVO.
+  «Retry deployment» vuelve a construir el commit viejo.
+- La vista previa al compartir (título, descripción, foto) la leen las apps sin ejecutar la página,
+  por eso la escribe `tools/sincronizar.mjs` dentro de `index.html`. Si se cambia algo de `invite.js`,
+  se vuelve a correr.
+- Las fotos de ejemplo son de Unsplash. En una boda real se reemplazan todas.
+- El día de la boda la cuenta regresiva se cambia por «¡Hoy es el gran día!», y cuando pasan las horas de
+  `durationHours` desde `eventStart` se cierra la confirmación y aparece un mensaje de gracias. Por eso la
+  fecha y la duración de `invite.js` tienen que ser las reales. La invitación de ejemplo también se cierra
+  después de su fecha: hay que correrla a una fecha futura antes de que llegue.
+- **Link personal.** Todas las invitaciones se confirman con link personal (en `/admin`, modo link personal):
+  cada invitado recibe un link como `https://tu-invitacion.pages.dev/?g=0123456789abcdef`. Al abrirlo, la
+  invitación lo saluda por su nombre, ya trae sus pases y no le pide nombre ni celular. Justo después de la
+  portada de los novios aparece un recibimiento con su nombre bien grande («Esta invitación es para…»), cuántos pases
+  tiene y un botón que lleva a confirmar; al final de la invitación responde si irá o no y con cuántos pases. No hay que tocar
+  `invite.js` para esto: el código del link lo reconoce JotaPG. Su nombre también sale escrito arriba del sobre («Para …»).
+  Si el link está mal escrito, la invitación avisa que no es válido. Sin `?g=` no aparece el formulario: la
+  invitación dice que es personal y que abran el link que les enviaron los novios.
 
-Todo el contenido está en `config.js`, así que no hace falta tocar el HTML. Los campos son:
+## La invitación de ejemplo
 
-`novios`, `fotoPortada`, `padres`, `vestimenta`, `fechaISO`, `fecha`, `ceremonia`, `recepcion`, `cronograma`, `galeria`, `regalos.qr`, `zoom`, `whatsapp` y `musica`.
+Esta copia es la invitación de ejemplo (`muestra-3` en JotaPG). Para que quien la vea pueda probar la
+confirmación, en `/admin` la boda `muestra-3` tiene invitados de muestra: `Invitado 1` (77717771),
+`Invitado 2` (77727772) e `Invitado 3` (77737773).
 
-El calendario y la cuenta regresiva se generan solos a partir de `fechaISO`, y los valores que vienen ahora son solo ejemplos.
-
-### Fotos y QR
-Se suben archivos JPG, PNG o WebP a `assets/` y se cambian las rutas en `fotoPortada`, `galeria` o `regalos.qr`. Los marcadores actuales son `foto-portada-muestra.svg`, `foto-muestra.svg` y `qr-muestra.svg`. El QR de relleno no es escaneable y no permite depósitos.
-
-### Mapas
-En Google Maps se busca el lugar y se elige Compartir → Insertar un mapa. De ahí se copia solo la URL del atributo `src` en `mapaEmbed` (sin la etiqueta `iframe` completa). El enlace normal para abrir la ubicación va aparte, en `googleMaps`.
-
-### Zoom
-Se completan `hora`, `id` y `contrasena`. El botón «Unirse a Zoom» aparece solo cuando `enlace` tiene una URL `https://`.
-
-### Confirmación por WhatsApp
-Se escribe `whatsapp.numero` en formato internacional y sin el signo `+` (por ejemplo, el ficticio `59171234567`). Mientras esté vacío, el botón se muestra desactivado.
-
-### Música
-Se reemplaza `assets/musica.mp3` por otro MP3 y se ajusta la ruta en `musica`. Antes de usar una invitación de forma comercial conviene revisar que la grabación tenga licencia para compartirse.
-
-## Vista previa al compartir
-Al pegar el enlace en WhatsApp o redes aparece «💍 ¡Nos casamos! · Novia y Novio», con la fecha y la imagen `assets/portada-compartir.jpg` (1200×630).
-
-## Publicación
-Es una página estática (HTML, CSS y JavaScript, sin compilación). Se publica con GitHub Pages desde la rama `main`, carpeta raíz: [Settings → Pages](https://github.com/Jostamht/Muestra-Invitacion/settings/pages). Para verla en una computadora basta abrir `index.html` en el navegador.
-
-## Nota de privacidad
-Esta muestra se originó a partir de una invitación real. Los archivos actuales son neutros, pero el historial de Git puede conservar material anterior. Para distribuirla como plantilla pública con historial limpio, lo recomendable es crear un repositorio nuevo solo con los archivos de ahora.
+La muestra se abre directo como la ve `Invitado 1` con su link personal: su nombre, sus pases y el botón
+para confirmar. Eso lo hace el código de `Invitado 1` en `demoPersonalCode`, dentro del bloque DEMO de
+`invite.js` (los 16 caracteres que van después de `?g=` en su link, que se copia desde el panel de JotaPG).
+Si `Invitado 1` se borra y se vuelve a crear en `/admin`, su código cambia y hay que pegar el nuevo.
+Como todo el bloque DEMO se borra en una boda real, esto no pasa ahí.

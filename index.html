@@ -1,327 +1,158 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8d4c4">
-  <meta name="description" content="¡Nos casamos! Novia y Novio te invitan a vivir un día inolvidable. 31 de diciembre de 2026 · Descubre nuestra invitación.">
-  <link rel="canonical" href="https://jostamht.github.io/Muestra-Invitacion/">
-  <!-- Vista previa de WhatsApp, Facebook y otros mensajeros -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_BO">
-  <meta property="og:site_name" content="La boda de Novia y Novio">
-  <meta property="og:url" content="https://jostamht.github.io/Muestra-Invitacion/">
-  <meta property="og:title" content="💍 ¡Nos casamos! · Novia y Novio">
-  <meta property="og:description" content="31 de diciembre de 2026 · Una invitación especial para compartir el amor y celebrar juntos. 💌">
-  <meta property="og:image" content="https://jostamht.github.io/Muestra-Invitacion/assets/portada-compartir.jpg">
-  <meta property="og:image:secure_url" content="https://jostamht.github.io/Muestra-Invitacion/assets/portada-compartir.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Invitación de boda de Novia y Novio, decorada con flores lavanda, durazno y rosa">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="💍 ¡Nos casamos! · Novia y Novio">
-  <meta name="twitter:description" content="31 de diciembre de 2026 · ¡Acompáñanos a celebrar!">
-  <meta name="twitter:image" content="https://jostamht.github.io/Muestra-Invitacion/assets/portada-compartir.jpg">
-  <title>La boda de Novia y Novio | 31 de diciembre de 2026</title>
-  <link rel="icon" href="assets/favicon-muestra.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=hero-calendar-20261029">
-  <script defer src="config.js"></script>
-  <script defer src="script.js"></script>
-</head>
-<body class="invitation-locked">
-  <div class="envelope-screen" id="envelopeScreen" role="dialog" aria-modal="true" aria-labelledby="introTitle">
-    <img src="assets/floral-vivo.svg" class="floral intro-floral intro-floral-left" alt="" aria-hidden="true">
-    <img src="assets/floral-vivo.svg" class="floral intro-floral intro-floral-right" alt="" aria-hidden="true">
-    <div class="intro-copy">
-      <span class="eyebrow" id="introTitle">UNA INVITACIÓN MUY ESPECIAL</span>
-      <p class="intro-names" id="introNames">La Novia y el Novio</p>
-      <p class="intro-subtitle">te invitan a celebrar su boda</p>
-      <span class="intro-ornament" aria-hidden="true">✦ &nbsp; ❦ &nbsp; ✦</span>
-    </div>
-    <div class="envelope-scene">
-      <div class="envelope-shadow"></div>
-      <div class="envelope">
-        <div class="envelope-back"></div>
-        <div class="envelope-letter">
-          <span class="letter-flourish" aria-hidden="true">❦</span>
-          <span class="letter-initials">N <i>&amp;</i> N</span>
-          <span class="letter-caption">NUESTRA BODA</span>
-        </div>
-        <div class="envelope-flap"></div>
-        <div class="envelope-front"></div>
-        <button id="openInvitation" class="wax-seal" type="button" aria-label="Toca el sello para abrir la invitación"><span>N<i>&amp;</i>N</span></button>
-        <span class="seal-halo" aria-hidden="true"></span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- JP:HEAD (lo escribe tools/sincronizar.mjs; no editar a mano) -->
+    <meta name="description" content="Invitación de boda de Novia y Novio — 31 de diciembre de 2027." />
+    <title>Novia &amp; Novio — 31.12.2027</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Novia &amp; Novio — Nuestra boda" />
+    <meta property="og:description" content="Celebra con nosotros el 31 de diciembre de 2027. Tu presencia hará este día inolvidable." />
+    <meta property="og:url" content="https://muestra-2-invitacion.pages.dev/" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1765292783377-e2b769632228?auto=format&amp;fit=crop&amp;w=1200&amp;q=85&amp;h=630" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pareja abrazada con un ramo de rosas rojas" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Novia &amp; Novio — Nuestra boda" />
+    <meta name="twitter:description" content="Celebra con nosotros el 31 de diciembre de 2027." />
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1765292783377-e2b769632228?auto=format&amp;fit=crop&amp;w=1200&amp;q=85&amp;h=630" />
+    <!-- /JP:HEAD -->
+    <link rel="preload" href="fonts/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-locked">
+    <section class="envelope" id="envelope" aria-labelledby="envelope-title">
+      <div class="envelope-intro">
+        <p class="envelope-guest" id="envelopeGuest" hidden><span>Para</span> <em id="envelopeGuestName"></em></p>
+        <p class="meta">Una invitación muy especial</p>
+        <p class="envelope-title" id="envelope-title" data-couple>Novia <em>&</em> Novio</p>
+        <p class="envelope-date" data-bind="dateShort">31 · 12 · 2027</p>
       </div>
-    </div>
-    <div class="intro-hint" id="openingGuide">
-      <span class="hint-arrow" aria-hidden="true">↑</span>
-      <strong>TOCA EL SELLO PARA ABRIR</strong>
-      <small>Tu invitación te está esperando</small>
-    </div>
-    <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
-  </div>
+      <div class="envelope-card">
+        <svg class="env-seams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 L50 50 L100 100" vector-effect="non-scaling-stroke"/></svg>
+        <span class="env-flap" aria-hidden="true"><i></i></span>
+        <img class="env-rose" src="tema/rosa-ramito.svg" alt="" aria-hidden="true" />
+        <button class="seal" id="openInvitation" type="button" aria-label="Abrir invitación"><span data-bind="initials">N + N</span></button>
+      </div>
+      <p class="open-copy">Toca el sello para abrir</p>
+    </section>
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <audio id="weddingMusic" src="audio/wedding.mp3" loop preload="auto" aria-label="Música de fondo de la invitación"></audio>
+    <main id="invitation" inert>
+      <section class="hero" id="inicio" aria-labelledby="title">
+        <nav class="topbar" aria-label="Navegación principal">
+          <a href="#inicio" class="monogram" aria-label="Ir al inicio" data-bind="initials">N + N</a>
+          <div class="navlinks"><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" title="Reproducir música">Reproducir música</button><a href="#dia">El día</a><a href="#asistencia">Confirmar</a></div>
+        </nav>
+        <figure class="hero-photo reveal"><img fetchpriority="high" decoding="async" data-photo="hero" alt="" /></figure>
+        <div class="hero-copy">
+          <p class="meta" data-bind="dateLabel">Viernes · 31 de diciembre · 2027</p>
+          <h1 id="title" data-couple>Novia <em>&</em> Novio</h1>
+          <p class="hero-note" data-bind="heroNote">Nos casamos. Nos encantará que seas parte de este día inolvidable.</p>
+        </div>
+        <a class="hero-action" href="#dia">Descubre la invitación <span aria-hidden="true">↓</span></a>
+      </section>
 
-  <div class="site-shell" id="invitation" aria-hidden="true">
-    <header class="topbar">
-      <a class="monogram-small" href="#inicio" aria-label="Ir al inicio">N <i>&amp;</i> N</a>
-      <span class="top-date" id="navDate">31 · 12 · 2026</span>
-      <button type="button" id="musicToggle" class="music-toggle" aria-label="Música no disponible" aria-pressed="false" disabled>
-        <span class="music-control-icon" aria-hidden="true">
-          <svg class="music-play-symbol" viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 12 7-12 7V5z"/></svg>
-          <svg class="music-pause-symbol" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
-        </span>
-        <span class="music-control-copy"><strong id="musicLabel">Música no disponible</strong><small id="musicHint">Control de audio</small></span>
-      </button>
-    </header>
 
-    <main>
-      <section class="hero section" id="inicio">
-        <img src="assets/floral-vivo.svg" class="floral hero-floral-left" alt="" aria-hidden="true">
-        <img src="assets/floral-vivo.svg" class="floral hero-floral-right" alt="" aria-hidden="true">
-        <div class="hero-content">
-          <p class="eyebrow hero-eyebrow">DOS CORAZONES · UN NUEVO COMIENZO</p>
-          <p class="handwriting hero-script">¡Nos casamos!</p>
-          <figure class="hero-photo-frame">
-            <img id="heroPhoto" src="assets/foto-portada-muestra.svg" alt="Espacio personalizable para la fotografía de los novios" loading="eager" decoding="async">
-            <figcaption class="hero-photo-overlay">
-              <span class="hero-photo-kicker">NUESTRA HISTORIA DE AMOR</span>
-              <h1><span id="nameOne">Novia</span><em>y</em><span id="nameTwo">Novio</span></h1>
-              <span class="hero-photo-ornament" aria-hidden="true">✦ &nbsp; ❦ &nbsp; ✦</span>
-            </figcaption>
-          </figure>
-          <div class="flourish" aria-hidden="true"><span></span>❦<span></span></div>
-          <p class="hero-message">Hay días que merecen guardarse para siempre. Nos encantará que formes parte de este momento inolvidable.</p>
-          <p class="hero-date" id="heroDate">JUEVES · 31 DE DICIEMBRE · 2026</p>
-          <a class="scroll-link" href="#fecha">DESCUBRE LA INVITACIÓN <span aria-hidden="true">↓</span></a>
+      <section class="welcome section" id="bienvenida" aria-labelledby="welcome-name" hidden>
+        <p class="meta reveal">Esta invitación es para</p>
+        <h2 class="welcome-name reveal" id="welcome-name"></h2>
+        <p class="welcome-passes reveal" id="welcomePasses"></p>
+        <p class="welcome-deadline reveal" id="welcomeDeadline" hidden></p>
+        <a class="rsvp-button reveal" href="#asistencia">Confirmar mi asistencia</a>
+      </section>
+
+      <section class="intro section" aria-label="Bienvenida">
+        <div class="intro-image reveal"><img loading="lazy" decoding="async" data-photo="intro" alt="" /></div>
+        <p class="intro-copy reveal" data-bind="introCopy">Hay días que merecen guardarse para siempre.</p>
+      </section>
+
+      <section class="date-section section" aria-labelledby="save-date">
+        <p class="vertical-word" aria-hidden="true">RESERVA LA FECHA</p>
+        <div class="date-number reveal" aria-label="31 de diciembre de 2027" data-bind-label="dateDay"><span data-bind="day">31</span><b aria-hidden="true">·</b><span data-bind="month">12</span><b aria-hidden="true">·</b><span data-bind="yearShort">27</span></div>
+        <div class="date-details reveal">
+          <h2 id="save-date">Un día para celebrar</h2>
+          <p data-bind="dateLong">Jueves, 31 de diciembre de 2027</p>
+          <p data-bind="city">La Paz · Bolivia</p>
+          <a class="calendar-link" id="calendarLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Novia%20y%20Novio&dates=20271231T210000Z/20280101T040000Z&details=Celebramos%20nuestra%20boda.&location=La%20Paz%2C%20Bolivia" target="_blank" rel="noreferrer">Añadir a mi calendario</a>
         </div>
       </section>
 
-      <section class="date-section section" id="fecha">
-        <div class="section-heading reveal">
-          <p class="eyebrow">RESERVA LA FECHA</p>
-          <h2>Un día <em>inolvidable</em></h2>
-          <span class="section-ornament animate-icon" aria-hidden="true">✧</span>
-          <div class="wedding-calendar" aria-label="Calendario del mes de la boda">
-            <div class="calendar-header">
-              <span class="calendar-overline">SAVE THE DATE</span>
-              <span class="calendar-month" id="dateMonth">DICIEMBRE</span>
-              <span class="calendar-year" id="dateYear">2026</span>
-            </div>
-            <div class="calendar-weekdays" aria-hidden="true">
-              <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
-            </div>
-            <div class="calendar-grid" id="weddingCalendar" role="grid" aria-label="Diciembre de 2026">
-              <!-- Los días se generan automáticamente desde config.js. -->
-            </div>
-            <div class="calendar-foot">
-              <span class="calendar-foot-label">NOS VEMOS EL</span>
-              <strong class="calendar-big-day" id="dateDay">31</strong>
-              <span class="calendar-weekday" id="dateWeekday">JUEVES</span>
-            </div>
+      <section class="families section light" aria-labelledby="familias-title">
+        <div class="section-heading reveal"><p>Con el <span class="underlined">cariño</span> de nuestras familias</p><h2 id="familias-title">Quienes nos acompañan</h2></div>
+        <div class="family-grid" id="familyGrid"></div>
+      </section>
+
+      <section class="countdown section" id="countdownSection" aria-labelledby="count-title">
+        <div><p class="meta" id="countMeta">El gran día se acerca</p><h2 id="count-title">Falta muy poco</h2></div>
+        <div class="timer reveal" aria-live="polite">
+          <div><strong id="days">--</strong><span>Días</span></div><div><strong id="hours">--</strong><span>Horas</span></div><div><strong id="minutes">--</strong><span>Minutos</span></div><div><strong id="seconds">--</strong><span>Segundos</span></div>
+        </div>
+      </section>
+
+      <section class="day section" id="dia" aria-labelledby="day-title">
+        <div class="day-intro reveal"><p class="meta" data-bind="dayMeta">Dos momentos muy especiales</p><h2 id="day-title">El día de nuestra boda</h2><p>Todo lo que necesitas para acompañarnos en nuestra celebración.</p></div>
+        <div class="event-list" id="eventList"></div>
+      </section>
+
+      <section class="dress section light" aria-labelledby="dress-title">
+        <div class="dress-title reveal"><p class="meta">Código de vestimenta</p><h2 id="dress-title" data-bind="dressTitle">Formal</h2><p data-bind="dressText">Elige un atuendo.</p></div>
+        <div class="dress-notes"><article class="reveal"><div class="dress-scene"><span class="dress-icon" aria-hidden="true">&#9813;</span></div><h3>Para ellas</h3><p data-bind="dressWomen">Vestido largo o de cóctel elegante.</p></article><article class="reveal"><div class="dress-scene"><span class="dress-icon" aria-hidden="true">&#9812;</span></div><h3>Para ellos</h3><p data-bind="dressMen">Traje formal con camisa y corbata.</p></article></div>
+      </section>
+
+      <section class="schedule section" aria-labelledby="schedule-title">
+        <div class="section-heading reveal"><p>Una noche para recordar</p><h2 id="schedule-title">Nuestro cronograma</h2></div>
+        <ol class="schedule-list" id="scheduleList"></ol>
+      </section>
+
+      <section class="gallery section" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Nuestro<br />comienzo</h2>
+        <figure class="print print-one reveal"><img loading="lazy" decoding="async" data-photo="gallery.0" alt="" /></figure>
+        <figure class="print print-two reveal"><img loading="lazy" decoding="async" data-photo="gallery.1" alt="" /></figure>
+        <figure class="print print-three reveal"><img loading="lazy" decoding="async" data-photo="gallery.2" alt="" /></figure>
+        <figure class="print print-four reveal"><img loading="lazy" decoding="async" data-photo="gallery.3" alt="" /></figure>
+        <figure class="print print-five reveal"><img loading="lazy" decoding="async" data-photo="gallery.4" alt="" /></figure>
+        <figure class="print print-six reveal"><img loading="lazy" decoding="async" data-photo="gallery.5" alt="" /></figure>
+      </section>
+
+
+      <section class="details section" aria-label="Información adicional">
+        <article class="gift reveal" id="giftCard"><p class="meta">Un detalle con cariño</p><h2>Tu presencia es nuestro mejor regalo</h2><p data-bind="giftText">Si deseas hacernos llegar un detalle, aquí podrás encontrar un código QR para hacerlo.</p><div class="qr-placeholder" id="giftQr" aria-label="Espacio reservado para código QR">QR</div></article>
+        <article class="zoom reveal" id="zoomCard"><p class="meta">También a la distancia</p><h2>Acompáñanos por Zoom</h2><p>Si no puedes estar presente, también podrás compartir este día especial con nosotros.</p><dl><div><dt><span aria-hidden="true">◷</span> Hora</dt><dd data-bind="zoomTime">17:00 · hora de Bolivia</dd></div><div><dt><span aria-hidden="true">&#9814;</span> ID de reunión</dt><dd data-bind="zoomId">Insertar ID</dd></div><div><dt><span aria-hidden="true">&#9817;</span> Contraseña</dt><dd data-bind="zoomPassword">Insertar contraseña</dd></div></dl></article>
+      </section>
+
+
+      <section class="notes section" id="notesSection" aria-labelledby="notes-title" hidden>
+        <div class="notes-title reveal"><p class="meta">Para tu comodidad</p><h2 id="notes-title" data-bind="notesTitle">Ten en cuenta</h2></div>
+        <ul class="notes-list" id="notesList"></ul>
+      </section>
+
+      <footer id="asistencia" class="footer" aria-labelledby="rsvp-title">
+        <div class="footer-copy reveal"><p class="meta" id="rsvpMeta">Tu presencia nos hará felices</p><h2 id="rsvp-title">¿Nos acompañas?</h2><p id="rsvpIntro">Busca tu nombre y confirma tus pases.</p>
           </div>
-          <p class="intro-paragraph">La felicidad se multiplica cuando se comparte. Nos encantará celebrar este momento contigo.</p>
-        </div>
-      </section>
-
-      <section class="parents-section section" id="padres">
-        <img src="assets/floral-vivo.svg" class="floral parents-floral" alt="" aria-hidden="true">
-        <div class="section-heading reveal">
-          <p class="eyebrow">CON EL CARIÑO DE NUESTRAS FAMILIAS</p>
-          <h2>Los padres de <em>los novios</em></h2>
-          <p>Con amor y gratitud, compartimos la alegría de este día junto a quienes nos han acompañado en cada paso.</p>
-        </div>
-        <div class="parents-grid">
-          <article class="parents-card reveal">
-            <span class="parents-card-icon" aria-hidden="true">❦</span>
-            <p class="parents-card-label">PADRES DE LA NOVIA</p>
-            <p class="parent-person" id="brideFather">Padre de la novia</p>
-            <span class="parents-join" aria-hidden="true">&amp;</span>
-            <p class="parent-person" id="brideMother">Madre de la novia</p>
-          </article>
-          <article class="parents-card reveal">
-            <span class="parents-card-icon" aria-hidden="true">❦</span>
-            <p class="parents-card-label">PADRES DEL NOVIO</p>
-            <p class="parent-person" id="groomFather">Padre del novio</p>
-            <span class="parents-join" aria-hidden="true">&amp;</span>
-            <p class="parent-person" id="groomMother">Madre del novio</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="count-section section" id="cuenta-regresiva">
-        <div class="section-heading reveal">
-          <p class="eyebrow">EL GRAN DÍA SE ACERCA</p>
-          <h2>La cuenta <em>regresiva</em></h2>
-        </div>
-        <div class="countdown reveal" id="countdown" aria-label="Tiempo restante hasta la boda" role="timer">
-          <div class="count-item"><strong id="days">--</strong><small>DÍAS</small></div><span class="count-sep">·</span>
-          <div class="count-item"><strong id="hours">--</strong><small>HORAS</small></div><span class="count-sep">·</span>
-          <div class="count-item"><strong id="minutes">--</strong><small>MINUTOS</small></div><span class="count-sep">·</span>
-          <div class="count-item"><strong id="seconds">--</strong><small>SEGUNDOS</small></div>
-        </div>
-        <p class="finished-msg" id="countdownDone" hidden>¡Llegó el gran día!</p>
-      </section>
-
-      <section class="places-section section" id="lugares">
-        <div class="section-heading reveal">
-          <p class="eyebrow">DOS MOMENTOS MUY ESPECIALES</p>
-          <h2>Ceremonia <em>&amp; recepción</em></h2>
-          <p>Todo lo que necesitas para acompañarnos en nuestra celebración.</p>
-        </div>
-        <div class="venue-grid">
-          <article class="venue-card reveal">
-            <div class="venue-head">
-              <span class="venue-number">01 / EL SÍ, ACEPTO</span><span class="venue-art animate-icon" aria-hidden="true">✧</span>
-              <h3 id="ceremonyTitle">Ceremonia religiosa</h3>
-              <p class="venue-hour" id="ceremonyTime">17:00</p>
-              <p class="venue-name" id="ceremonyName">Lugar de la ceremonia</p>
-              <p class="venue-address" id="ceremonyAddress">Insertar dirección</p>
-            </div>
-            <div class="map-box" id="ceremonyMapBox">
-              <div class="map-placeholder" id="ceremonyMapPlaceholder"><span class="map-pin" aria-hidden="true">⌖</span><strong>Ubicación de la ceremonia</strong><small>Mapa de Google Maps por agregar</small></div>
-              <iframe id="ceremonyMap" title="Mapa de la ceremonia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
-            </div>
-            <a class="outline-btn" id="ceremonyDirections" href="#" target="_blank" rel="noopener noreferrer" hidden>VER EN GOOGLE MAPS ↗</a>
-            <span class="outline-btn disabled-btn" id="ceremonyDirectionsPending">ENLACE DE MAPS PENDIENTE</span>
-          </article>
-          <article class="venue-card reveal">
-            <div class="venue-head">
-              <span class="venue-number">02 / LA CELEBRACIÓN</span><span class="venue-art animate-icon" aria-hidden="true">❦</span>
-              <h3 id="receptionTitle">Recepción</h3>
-              <p class="venue-hour" id="receptionTime">19:00</p>
-              <p class="venue-name" id="receptionName">Lugar de la recepción</p>
-              <p class="venue-address" id="receptionAddress">Insertar dirección</p>
-            </div>
-            <div class="map-box" id="receptionMapBox">
-              <div class="map-placeholder" id="receptionMapPlaceholder"><span class="map-pin" aria-hidden="true">⌖</span><strong>Ubicación de la recepción</strong><small>Mapa de Google Maps por agregar</small></div>
-              <iframe id="receptionMap" title="Mapa de la recepción" loading="lazy" referrerpolicy="no-referrer-when-downgrade" hidden></iframe>
-            </div>
-            <a class="outline-btn" id="receptionDirections" href="#" target="_blank" rel="noopener noreferrer" hidden>VER EN GOOGLE MAPS ↗</a>
-            <span class="outline-btn disabled-btn" id="receptionDirectionsPending">ENLACE DE MAPS PENDIENTE</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="dress-section section" id="vestimenta">
-        <div class="section-heading reveal">
-          <p class="eyebrow">PARA CELEBRAR CON ESTILO</p>
-          <h2>Código de <em>vestimenta</em></h2>
-          <p class="dress-type" id="dressType">FORMAL</p>
-        </div>
-        <div class="dress-grid">
-          <article class="dress-card reveal">
-            <div class="dress-illustration" aria-hidden="true">
-              <svg viewBox="0 0 120 134" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M49 14 60 26 71 14l13 11 15 19-17 12-8-13v18l24 54H22l24-54V43l-8 13-17-12 15-19 13-11Z"/>
-                <path d="m49 14 11-4 11 4M51 30c5 6 13 6 18 0M46 61h28M60 74v28"/>
-              </svg>
-            </div>
-            <p class="eyebrow">PARA ELLAS</p>
-            <h3>Mujeres</h3>
-            <p id="dressWomen">Vestido largo o de cóctel elegante.</p>
-          </article>
-          <article class="dress-card reveal">
-            <div class="dress-illustration" aria-hidden="true">
-              <svg viewBox="0 0 120 134" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M41 17 60 28 79 17l20 15 9 83H12l9-83 20-15Z"/>
-                <path d="m41 17 8 31-9 16 20 22 20-22-9-16 8-31M60 28v50"/>
-                <path d="m54 29 6 9 6-9M60 38l-5 25 5 7 5-7-5-25M27 62l5 53M93 62l-5 53"/>
-              </svg>
-            </div>
-            <p class="eyebrow">PARA ELLOS</p>
-            <h3>Hombres</h3>
-            <p id="dressMen">Traje formal con camisa y corbata.</p>
-          </article>
-        </div>
-        <p class="dress-note reveal" id="dressNote">Elige un atuendo con el que te sientas cómodo y elegante para celebrar con nosotros.</p>
-      </section>
-
-      <section class="timeline-section section" id="cronograma">
-        <div class="section-heading reveal">
-          <p class="eyebrow">CADA INSTANTE CUENTA</p>
-          <h2>Nuestro <em>cronograma</em></h2>
-          <p>Una noche llena de momentos para recordar.</p>
-        </div>
-        <div class="timeline reveal" id="timeline">
-          <div class="timeline-item"><time>19:30</time><span class="timeline-dot"></span><p>Entrada de los novios</p></div>
-          <div class="timeline-item"><time>20:00</time><span class="timeline-dot"></span><p>Vals</p></div>
-          <div class="timeline-item"><time>20:30</time><span class="timeline-dot"></span><p>Cena</p></div>
-          <div class="timeline-item"><time>21:30</time><span class="timeline-dot"></span><p>Corte de torta</p></div>
-          <div class="timeline-item"><time>23:30</time><span class="timeline-dot"></span><p>Despedida</p></div>
-        </div>
-      </section>
-
-      <section class="gallery-section section" id="galeria">
-        <div class="section-heading reveal">
-          <p class="eyebrow">RECUERDOS QUE ATESORAMOS</p>
-          <h2>Nuestra pequeña <em>galería</em></h2>
-          <p>Un espacio para los momentos más bonitos de nuestra historia.</p>
-        </div>
-        <div class="gallery-grid">
-          <figure class="gallery-frame reveal"><img id="galleryOne" src="assets/foto-muestra.svg" alt="Espacio para la fotografía uno" loading="lazy"><figcaption>UN RECUERDO ESPECIAL</figcaption></figure>
-          <figure class="gallery-frame reveal"><img id="galleryTwo" src="assets/foto-muestra.svg" alt="Espacio para la fotografía dos" loading="lazy"><figcaption>NUESTROS MOMENTOS</figcaption></figure>
-          <figure class="gallery-frame reveal"><img id="galleryThree" src="assets/foto-muestra.svg" alt="Espacio para la fotografía tres" loading="lazy"><figcaption>UN NUEVO COMIENZO</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="gift-section section" id="regalos">
-        <img src="assets/floral-vivo.svg" class="floral gift-floral-left" alt="" aria-hidden="true">
-        <div class="gift-content reveal">
-          <p class="eyebrow">UN DETALLE CON CARIÑO</p>
-          <h2>Tu presencia es <em>nuestro mejor regalo</em></h2>
-          <p>Lo más importante es compartir este día contigo. Si deseas hacernos llegar un detalle, aquí podrás encontrar un código QR para hacerlo.</p>
-          <div class="gift-qr"><img id="giftQr" src="assets/qr-muestra.svg" alt="Espacio reservado para el código QR de regalos"></div>
-          <p class="mini-hint" id="qrHint">ESPACIO PARA AGREGAR TU CÓDIGO QR</p>
-        </div>
-      </section>
-
-      <section class="zoom-section section" id="zoom">
-        <div class="section-heading reveal">
-          <p class="eyebrow">TAMBIÉN A LA DISTANCIA</p>
-          <h2>Acompáñanos <em>por Zoom</em></h2>
-          <p>Si no puedes estar presente, también podrás compartir este día especial con nosotros.</p>
-        </div>
-        <div class="zoom-card reveal">
-          <span class="zoom-art animate-icon" aria-hidden="true">✺</span>
-          <p class="zoom-time-label">HORA DE LA TRANSMISIÓN</p>
-          <p class="zoom-time" id="zoomTime">17:00 (hora de Bolivia)</p>
-          <div class="zoom-data">
-            <div><small>ID DE REUNIÓN</small><strong id="zoomId">Insertar ID</strong></div>
-            <div><small>CONTRASEÑA</small><strong id="zoomPassword">Insertar contraseña</strong></div>
-          </div>
-          <a id="zoomJoin" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>UNIRSE A ZOOM ↗</a>
-          <span id="zoomPending" class="outline-btn disabled-btn">ENLACE DE ZOOM PENDIENTE</span>
-        </div>
-      </section>
-
-      <section class="rsvp-section section" id="confirmar">
-        <img src="assets/floral-vivo.svg" class="floral rsvp-floral" alt="" aria-hidden="true">
-        <div class="rsvp-content reveal">
-          <p class="eyebrow">TU PRESENCIA NOS HARÁ FELICES</p>
-          <h2>¿Nos <em>acompañas?</em></h2>
-          <p>Confirma tu asistencia por WhatsApp. Será una alegría saber que estaremos juntos en este día tan especial.</p>
-          <a class="primary-btn whatsapp-rsvp-btn" id="whatsappRSVP" href="#" target="_blank" rel="noopener noreferrer" hidden><span class="wa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.35.09 11.94c0 2.1.55 4.14 1.6 5.94L0 24l6.28-1.64a11.96 11.96 0 0 0 5.77 1.47h.01c6.59 0 11.95-5.35 11.95-11.94 0-3.19-1.24-6.18-3.49-8.41ZM12.06 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.88 9.88 0 0 1-1.52-5.22c0-5.47 4.46-9.92 9.93-9.92a9.84 9.84 0 0 1 7.01 2.91A9.84 9.84 0 0 1 22 11.94c0 5.47-4.45 9.92-9.94 9.92Zm5.45-7.44c-.3-.15-1.77-.88-2.05-.98-.28-.1-.48-.15-.69.15-.2.3-.79.98-.96 1.18-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.41-1.49-.9-.79-1.5-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.7-1.68-.96-2.3-.25-.6-.5-.52-.69-.53h-.58c-.2 0-.53.07-.81.37-.28.3-1.06 1.04-1.06 2.5s1.08 2.87 1.23 3.07c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.63.72.23 1.38.19 1.9.12.58-.09 1.77-.73 2.02-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg></span><span>CONFIRMAR POR WHATSAPP</span><span class="wa-arrow" aria-hidden="true">↗</span></a>
-          <span class="primary-btn disabled-btn whatsapp-rsvp-btn" id="rsvpPending"><span class="wa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .09 5.35.09 11.94c0 2.1.55 4.14 1.6 5.94L0 24l6.28-1.64a11.96 11.96 0 0 0 5.77 1.47h.01c6.59 0 11.95-5.35 11.95-11.94 0-3.19-1.24-6.18-3.49-8.41ZM12.06 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.88 9.88 0 0 1-1.52-5.22c0-5.47 4.46-9.92 9.93-9.92a9.84 9.84 0 0 1 7.01 2.91A9.84 9.84 0 0 1 22 11.94c0 5.47-4.45 9.92-9.94 9.92Zm5.45-7.44c-.3-.15-1.77-.88-2.05-.98-.28-.1-.48-.15-.69.15-.2.3-.79.98-.96 1.18-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.41-1.49-.9-.79-1.5-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.7-1.68-.96-2.3-.25-.6-.5-.52-.69-.53h-.58c-.2 0-.53.07-.81.37-.28.3-1.06 1.04-1.06 2.5s1.08 2.87 1.23 3.07c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.63.72.23 1.38.19 1.9.12.58-.09 1.77-.73 2.02-1.43.25-.7.25-1.3.18-1.43-.08-.13-.28-.2-.58-.35Z"/></svg></span><span>CONFIRMACIÓN POR WHATSAPP · PENDIENTE</span></span>
-        </div>
-      </section>
-
-      <section class="closing-section section">
-        <div class="closing-frame reveal">
-          <span class="closing-ornament animate-icon" aria-hidden="true">❦</span>
-          <p class="handwriting closing-script">Gracias por ser parte de nuestra historia</p>
-          <p>Los mejores momentos se vuelven inolvidables cuando los compartimos con quienes queremos.</p>
-          <strong class="closing-names">Novia <i>&amp;</i> Novio</strong>
-          <span class="closing-date" id="closingDate">31 · DICIEMBRE · 2026</span>
-        </div>
-      </section>
+          <form class="rsvp-form" id="rsvpForm">
+            <label>Nombre y apellido<input id="guestName" name="guestName" type="search" autocomplete="name" placeholder="Escribe tu nombre" required /></label>
+            <label>Pases<select id="guestPasses" name="guestPasses" required disabled><option value="">Primero escribe tu nombre</option></select></label>
+            <label>Tu número de celular<input id="guestPhone" name="guestPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej. 71234567" required /></label>
+            <p class="form-feedback form-hint" id="guestHint" aria-live="polite"></p>
+            <label class="note-field"><span>Nota para los novios <span class="optional">(opcional)</span></span><textarea id="guestNote" name="guestNote" rows="5" maxlength="500" placeholder="Ej. Alergia o menú especial, necesito silla accesible, llegaré después de la ceremonia"></textarea></label>
+            <div id="turnstileBox" class="turnstile-box"></div>
+            <button class="rsvp-button" type="submit">Confirmar asistencia</button>
+            <p class="form-feedback" id="formFeedback" role="status"></p>
+          </form>
+        <p class="footer-note" data-bind="footerNote">Gracias por ser parte de nuestra historia · 31 de diciembre de 2027</p>
+        <p class="footer-name" aria-hidden="true" data-bind="coupleUpper">NOVIA &amp; NOVIO</p>
+      </footer>
+    <p class="credit" id="creditLine" hidden></p>
     </main>
-
-    <footer class="footer"><span>N <i>&amp;</i> N</span><p>INVITACIÓN DEMOSTRATIVA · DATOS FICTICIOS</p></footer>
-  </div>
-  <audio id="weddingAudio" loop preload="none"></audio>
-</body>
+    <div class="gallery-modal" id="galleryModal" aria-hidden="true" role="dialog" aria-label="Vista ampliada de fotografía"><button type="button" aria-label="Cerrar fotografía">×</button><img src="" alt="" /></div>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    <script src="invite.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
+
