@@ -526,35 +526,41 @@ body::after{
 
 /* =====================================================================
    TEMA MUESTRA 2: JARDÍN ROJO Y MÁRMOL BLANCO
-   Mármol blanco (tema/marmol.jpg, textura propia), vino profundo, dorado y rosas
-   (tema/*.svg, ilustraciones propias). El sobre es el mismo de la Muestra 1:
-   solo cambian sus colores y el detalle de la rosa.
+   Mármol blanco suave (tema/marmol.jpg, textura propia), vino profundo, dorado y rosas
+   reales recortadas de fotos gratuitas de Unsplash (tema/*.webp). La portada y el sobre
+   son los de la Muestra 1: solo cambian colores y detalles.
    ===================================================================== */
-:root{--ink:#4a0b17;--wine:#4a0b17;--wine-2:#6d1426;--paper:#f6f3ef;--paper-deep:#f1e6e3;--soft:#7d6669;--inverse:#fbf4ee;--gold:#b8975a;--gold-deep:#96763a;--paper-grain:.3;
-  --marble:url("tema/marmol.jpg");--rose-line:url("tema/rosa-linea.svg")}
-body{background:var(--paper) var(--marble) repeat;background-size:900px}
+:root{--ink:#4a0b17;--wine:#4a0b17;--wine-2:#6d1426;--paper:#f7f4f0;--paper-deep:#f3ebe7;--soft:#76605f;--inverse:#fbf4ee;--gold:#b8975a;--gold-deep:#8f6f35;--paper-grain:.25;
+  --marble:url("tema/marmol.jpg");
+  --light-bg:linear-gradient(rgba(248,245,241,.8),rgba(248,245,241,.8)),var(--marble);
+  --blush-bg:linear-gradient(rgba(244,236,232,.84),rgba(244,236,232,.84)),var(--marble);
+  --dark-bg:linear-gradient(rgba(74,11,23,.95),rgba(74,11,23,.95)),var(--marble)}
+body{background:var(--paper)}
 h2{letter-spacing:-.02em;font-weight:500}
 .meta{color:inherit}
 
-/* Fondos: mármol blanco en lo claro, vino con vetas en lo oscuro */
-.envelope,.schedule,.details .zoom,.footer,.event,.intro{background:var(--paper) var(--marble) repeat;background-size:900px}
-.welcome,.day,.date-section,.section.notes{background:var(--paper-deep) var(--marble) repeat;background-size:900px;background-blend-mode:multiply}
-.hero,.light,.gallery,.details .gift,.credit{background:var(--wine) var(--marble) repeat;background-size:900px;background-blend-mode:multiply}
-.event-map{background:#eadcd8}
-.event-map:before{background:rgba(74,11,23,.14);box-shadow:0 55px rgba(74,11,23,.1),0 -55px rgba(74,11,23,.1)}
+/* Fondos: mármol suave en lo claro, vino casi liso en lo oscuro (la textura no debe competir con las letras) */
+body,.envelope,.schedule,.details .zoom,.footer,.event,.intro{background:var(--light-bg);background-size:auto,900px}
+.welcome,.day,.date-section,.section.notes{background:var(--blush-bg);background-size:auto,900px}
+.light,.gallery,.details .gift,.credit{background:var(--dark-bg);background-size:auto,900px}
+.hero{background:var(--wine)}
+.event-map{background:#ece1dd}
+.event-map:before{background:rgba(74,11,23,.12);box-shadow:0 55px rgba(74,11,23,.08),0 -55px rgba(74,11,23,.08)}
 
 /* Fotos a color (las rosas tienen que verse rojas) */
 .hero-photo img,.intro-image img,.print img,.venue-photo img{filter:none}
+.hero-photo:after{background:linear-gradient(180deg,rgba(40,4,10,.25),rgba(40,4,10,.55))}
 
 /* Nombres como grabados en mármol */
-.envelope .envelope-title,.hero-copy h1,.footer-name{font-family:var(--display);font-weight:500;letter-spacing:.02em}
+.envelope .envelope-title,.hero-copy h1,.footer-name{font-family:var(--display);font-weight:500;letter-spacing:.01em}
 .envelope .envelope-title em,.hero-copy h1 em,.footer-name em{font-family:var(--serif);font-style:italic;color:var(--gold-deep)}
 .hero-copy h1 em{color:var(--gold)}
+.hero-copy h1{font-size:clamp(64px,11vw,190px);line-height:.9}
 .date-number{font-family:var(--display);color:var(--wine);letter-spacing:0}
 .date-number b{color:var(--gold)}
 .vertical-word{font-family:var(--display);letter-spacing:.08em;color:var(--gold-deep)}
 
-/* ---------- Sobre (igual que la Muestra 1, en vino con rosa) ---------- */
+/* ---------- Sobre (igual que la Muestra 1, en vino con una rosa real) ---------- */
 .envelope-intro{color:var(--wine)}
 .envelope-card,.envelope .envelope-card{background:linear-gradient(140deg,#5e0f1f,#7d1729 52%,#5a0d1c);border:1px solid #3e0812;box-shadow:0 26px 50px rgba(74,11,23,.28)}
 .env-seams path{stroke:rgba(30,0,6,.55)}
@@ -563,42 +569,35 @@ h2{letter-spacing:-.02em;font-weight:500}
 @keyframes flapInside{0%,49%{background:#6b1222}50%,100%{background:#4e0a17}}
 .envelope-card .seal{background:radial-gradient(circle at 35% 30%,#fffaf2,#efe4d6 70%);color:var(--wine);border:0;box-shadow:0 0 0 6px #4e0a17,0 0 0 7.5px var(--gold)}
 .envelope-card .seal:hover{background:radial-gradient(circle at 35% 30%,#fff,#f4ebdf 70%)}
-.envelope-card .seal span{transform:translateY(-6px)}
-.envelope-card .seal:after{content:"";position:absolute;left:50%;bottom:16%;width:24%;height:24%;transform:translateX(-50%);background:var(--gold-deep);-webkit-mask:var(--rose-line) center/contain no-repeat;mask:var(--rose-line) center/contain no-repeat}
-.env-rose{position:absolute;z-index:2;right:-7%;bottom:-16%;width:36%;max-width:190px;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 6px 8px rgba(40,0,8,.3));transition:opacity .4s ease}
+.env-rose{position:absolute;z-index:2;right:-13%;bottom:-8%;width:50%;max-width:300px;transform:rotate(-8deg);pointer-events:none;filter:drop-shadow(0 8px 10px rgba(40,0,8,.3));transition:opacity .4s ease}
 .envelope.is-open .env-rose{opacity:0}
 
-/* ---------- Portada: la foto dentro de un arco de mármol con rosas ---------- */
-.hero-photo{inset:auto;top:clamp(76px,11vh,118px);left:0;right:0;margin:0 auto;width:min(64vw,440px);height:min(52svh,560px);border-radius:999px 999px 0 0;outline:1px solid var(--gold);outline-offset:9px}
-.hero-photo img{border-radius:inherit;animation:none}
-.hero-photo:after{content:"";inset:auto;left:-24%;bottom:-12%;width:46%;aspect-ratio:1;background:url("tema/rosa-ramito.svg") center/contain no-repeat;transform:rotate(-24deg);border-radius:0}
-.hero-photo:before{content:"";position:absolute;z-index:1;right:-24%;bottom:-12%;width:46%;aspect-ratio:1;background:url("tema/rosa-ramito.svg") center/contain no-repeat;transform:scaleX(-1) rotate(-24deg)}
-.hero-copy{text-align:center;bottom:clamp(70px,9vh,104px)}
-.hero-copy h1{font-size:clamp(46px,7.4vw,112px);line-height:1;white-space:normal;margin:10px 0 14px}
-.hero-note{margin:0 auto}
-.hero-action{left:0;right:0;text-align:center;bottom:22px}
-
-/* ---------- Íconos: rosas doradas en lugar de piezas ---------- */
-.family-icon,.dress-icon{font-size:0!important;width:46px;height:46px;margin-left:auto;margin-right:auto;background:var(--gold);-webkit-mask:var(--rose-line) center/contain no-repeat;mask:var(--rose-line) center/contain no-repeat;animation:none}
-.dress-icon{width:96px;height:96px}
-.gift h2:before,.zoom h2:before,.schedule .section-heading h2:after{content:"";display:block;width:44px;height:44px;margin:0 0 18px;background:var(--gold);-webkit-mask:var(--rose-line) center/contain no-repeat;mask:var(--rose-line) center/contain no-repeat}
+/* ---------- Íconos: una rosa real pequeña en lugar de las piezas ---------- */
+.family-icon,.dress-icon{font-size:0!important;width:54px;height:64px;margin-left:auto;margin-right:auto;background:url("tema/rosa-cabeza.webp") center/contain no-repeat;animation:none}
+.dress-icon{width:84px;height:100px}
+.gift h2:before,.zoom h2:before,.schedule .section-heading h2:after{content:"";display:block;width:46px;height:54px;margin:0 0 16px;background:url("tema/rosa-cabeza.webp") center/contain no-repeat}
 .gift h2:before{margin-left:auto;margin-right:auto}
 .schedule .section-heading h2:after{margin:22px auto 0}
-dt span{display:inline-block;font-size:0!important;width:15px;height:15px;vertical-align:-2px;background:var(--gold-deep);-webkit-mask:var(--rose-line) center/contain no-repeat;mask:var(--rose-line) center/contain no-repeat}
-.dress-notes article{background:rgba(30,2,8,.35);border:1px solid rgba(184,151,90,.45)}
+dt span{color:var(--gold-deep)}
+.dress-notes article{background:rgba(30,2,8,.3);border:1px solid rgba(184,151,90,.4)}
+
+/* Rosas reales como adorno, solo en fondos claros */
+.welcome,.section.notes,.footer{position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;right:-60px;bottom:-30px;width:min(46vw,330px);aspect-ratio:559/307;background:url("tema/rosa-hojas.webp") center/contain no-repeat;transform:rotate(-14deg);opacity:.95;pointer-events:none}
+.section.notes:after{content:"";position:absolute;left:-50px;top:-24px;width:min(38vw,250px);aspect-ratio:553/375;background:url("tema/rosa-tallo.webp") center/contain no-repeat;transform:scaleX(-1) rotate(-12deg);pointer-events:none}
+.notes-title{position:relative;z-index:1;padding-top:40px}
 
 /* ---------- Cuenta regresiva: losetas redondas de mármol ---------- */
-.timer>div{display:grid;place-content:center;justify-items:center;aspect-ratio:1;border-radius:50%;background:var(--paper) var(--marble) center/600px;border:1px solid var(--gold);box-shadow:inset 0 0 0 5px rgba(255,255,255,.6),0 10px 24px rgba(74,11,23,.1);text-align:center}
+.timer>div{display:grid;place-content:center;justify-items:center;aspect-ratio:1;border-radius:50%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--marble) center/600px;border:1px solid var(--gold);box-shadow:inset 0 0 0 5px rgba(255,255,255,.6),0 10px 24px rgba(74,11,23,.08);text-align:center}
 .timer strong{font-family:var(--display);font-size:clamp(34px,4.4vw,64px);letter-spacing:0;color:var(--wine)}
 .timer span{margin-top:8px;font-size:11px;color:var(--soft)}
 @media(max-width:700px){.timer{gap:18px}.timer strong{font-size:40px}}
 
-/* ---------- Cronograma: una enredadera; en cada momento florece una rosa ---------- */
-.schedule-list:before{background:linear-gradient(#5b7a47,#2c4527)}
-.schedule-list li i{border-color:#b9c4ad;color:#6f8460;background-size:0;background-repeat:no-repeat;background-position:center;transition:background-size .7s cubic-bezier(.34,1.56,.64,1),border-color .4s,box-shadow .4s}
-.schedule-list li.is-lit i{background:#fff url("tema/rosa.svg") center/86% no-repeat;border-color:var(--gold);box-shadow:0 0 0 6px rgba(184,151,90,.16)}
-.schedule-list li.is-lit i svg{opacity:0}
-.schedule-list li i svg{transition:opacity .3s}
+/* ---------- Cronograma: los íconos de la Muestra 1, en dorado y vino ---------- */
+.schedule-list:before,.schedule-list i{background:#d9cdc0}
+.schedule-list li i{border-color:#d9cdc0;color:#a2907e}
+.schedule-list li.is-lit i{color:var(--wine);border-color:var(--gold);box-shadow:0 0 0 6px rgba(184,151,90,.16)}
+.schedule-list li span,.schedule-list li time{color:#8c7b77}
 .schedule-list li.is-lit span,.schedule-list li.is-lit time{color:var(--wine)}
 
 /* ---------- Galería: marcos dorados ---------- */
@@ -608,12 +607,12 @@ dt span{display:inline-block;font-size:0!important;width:15px;height:15px;vertic
 .rsvp-button:hover{background:var(--wine-2)}
 .rsvp-form{border-top-color:var(--wine)}
 .qr-placeholder{color:var(--wine)}
-.notes-list li:before{content:"";width:16px;height:16px;align-self:center;background:var(--gold-deep);-webkit-mask:var(--rose-line) center/contain no-repeat;mask:var(--rose-line) center/contain no-repeat}
+.notes-list li:before{content:"\2726";color:var(--gold-deep)}
 .notes-list,.notes-list li{border-color:rgba(74,11,23,.16)}
 
 @media(max-width:700px){
-  .hero-photo{top:66px;width:70vw;height:50svh}
-  .hero-copy{bottom:72px}
-  .hero-copy h1{font-size:11vw}
-  .env-rose{width:38%;right:-8%;bottom:-11%}
+  .hero-copy h1{font-size:17vw}
+  .env-rose{width:56%;right:-15%;bottom:-6%}
+  .welcome:after{width:58vw;right:-44px;bottom:-26px}
+  .section.notes:after{width:44vw;left:-40px;top:-30px}
 }

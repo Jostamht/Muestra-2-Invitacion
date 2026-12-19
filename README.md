@@ -7,8 +7,9 @@ regresiva, cronograma y confirmación de asistencia en línea); solo cambia el t
 ## El tema
 
 - Mármol blanco de fondo (`tema/marmol.jpg`) y vino profundo `#4a0b17` en las secciones oscuras, con dorado `#b8975a`.
-- Rosas: `tema/rosa-ramito.svg` (ramito a color, en el sobre y la portada), `tema/rosa.svg` (la rosa que florece en
-  el cronograma) y `tema/rosa-linea.svg` (íconos dorados). Son ilustraciones propias, igual que la textura de mármol.
+- Rosas reales recortadas (fondo transparente) de fotos gratuitas de Unsplash: `tema/rosa-tallo.webp`,
+  `tema/rosa-hojas.webp` y `tema/rosa-cabeza.webp`. La textura de mármol es propia.
+- La portada y el sobre son los de la Muestra 1, con los colores de este tema.
 - Letras: Cinzel para los nombres (como grabados en mármol) y Cormorant Garamond para los títulos.
 - Las fotos de muestra son de Unsplash (gratis). En una boda real se reemplazan por las de la pareja.
 - Todo el tema está al final de `styles.css`, en el bloque «TEMA MUESTRA 2».
