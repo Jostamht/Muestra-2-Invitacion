@@ -177,7 +177,8 @@ function applyInvitation() {
 
   const data = {
     ...I,
-    day, month, year,
+    day, month, year, monthName, dayNumber,
+    weekday: weekdayCap,
     yearShort: year.slice(-2),
     dateDay,
     dateShort: `${day} · ${month} · ${year}`,

@@ -10,7 +10,8 @@ regresiva, cronograma y confirmación de asistencia en línea); solo cambia el t
 - Rosas y pétalos reales solo como adorno (ramo, guirnalda, tres rosas y pétalos sueltos en `tema/*.webp`),
   de fotos con fondo transparente de Pixabay (licencia libre, sin atribución). La textura de mármol es propia.
 - Los íconos son de línea, en dorado (rosa, vestido, traje, regalo y cámara), dentro de `styles.css`.
-- La portada y el sobre son los de la Muestra 1, con los colores de este tema.
+- La portada y el sobre son los de la Muestra 1, con los colores de este tema. «Reserva la fecha» (tarjeta con mes,
+  día y año entre filetes dorados) y la cuenta regresiva (franja vino) tienen diseño propio.
 - Letras: Cinzel para los nombres (como grabados en mármol) y Cormorant Garamond para los títulos.
 - Las fotos de muestra son de Unsplash (gratis). En una boda real se reemplazan por las de la pareja.
 - Todo el tema está al final de `styles.css`, en el bloque «TEMA MUESTRA 2».

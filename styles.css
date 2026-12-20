@@ -556,9 +556,6 @@ body,.envelope,.schedule,.details .zoom,.footer,.event,.intro{background:var(--l
 .envelope .envelope-title em,.hero-copy h1 em,.footer-name em{font-family:var(--serif);font-style:italic;color:var(--gold-deep)}
 .hero-copy h1 em{color:var(--gold)}
 .hero-copy h1{font-size:clamp(64px,11vw,190px);line-height:.9}
-.date-number{font-family:var(--display);color:var(--wine);letter-spacing:0}
-.date-number b{color:var(--gold)}
-.vertical-word{font-family:var(--display);letter-spacing:.08em;color:var(--gold-deep)}
 
 /* ---------- Sobre (igual que la Muestra 1, en vino con un ramito de rosas reales) ---------- */
 .envelope-intro{color:var(--wine)}
@@ -601,11 +598,36 @@ dt span{color:var(--gold-deep)}
 /* Confirmación: tres rosas que cuelgan de la esquina, lejos del texto */
 .footer:after{right:-70px;top:-60px;width:min(30vw,320px);aspect-ratio:849/625;background-image:url("tema/trio.webp");transform:rotate(195deg)}
 
-/* ---------- Cuenta regresiva: losetas redondas de mármol ---------- */
-.timer>div{display:grid;place-content:center;justify-items:center;aspect-ratio:1;border-radius:50%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--marble) center/600px;border:1px solid var(--gold);box-shadow:inset 0 0 0 5px rgba(255,255,255,.6),0 10px 24px rgba(74,11,23,.08);text-align:center}
-.timer strong{font-family:var(--display);font-size:clamp(34px,4.4vw,64px);letter-spacing:0;color:var(--wine)}
-.timer span{margin-top:8px;font-size:11px;color:var(--soft)}
-@media(max-width:700px){.timer{gap:18px}.timer strong{font-size:40px}}
+/* ---------- Reserva la fecha: tarjeta de papelería clásica (mes, día y año entre filetes dorados) ---------- */
+.date-section{display:grid;grid-template-columns:1fr;place-items:center;min-height:0;padding:clamp(90px,12vw,170px) var(--frame)}
+.save-card{position:relative;width:min(100%,620px);padding:clamp(44px,6vw,70px) clamp(24px,5vw,64px);text-align:center;background:rgba(255,253,250,.78);border:1px solid var(--gold);box-shadow:inset 0 0 0 7px rgba(255,253,250,.9),inset 0 0 0 8px rgba(184,151,90,.55),0 24px 50px rgba(74,11,23,.08)}
+.save-card .meta{color:var(--gold-deep);margin-bottom:22px}
+.save-month{margin:0 0 10px;font:500 clamp(22px,2.6vw,34px)/1 var(--display);letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);padding-left:.32em}
+.save-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,3vw,30px);margin:0 auto 30px}
+.save-side{padding:12px 0;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);font:500 clamp(12px,1.3vw,15px)/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--wine)}
+.save-day{font:500 clamp(96px,12vw,150px)/.9 var(--display);color:var(--wine);font-variant-numeric:lining-nums}
+.save-card h2{font-size:clamp(30px,3.4vw,46px);margin:0 0 10px}
+.save-city{margin:0 0 22px;color:var(--soft)}
+.save-card .calendar-link{color:var(--wine)}
+.save-card:before{content:"";position:absolute;left:-70px;top:-62px;width:min(42vw,250px);aspect-ratio:849/625;background:url("tema/trio.webp") center/contain no-repeat;transform:rotate(-24deg);pointer-events:none}
+
+/* ---------- Cuenta regresiva: franja vino con cifras doradas separadas por filetes ---------- */
+.countdown{display:block}
+.count-card{max-width:1080px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(22px,5vw,70px);text-align:center;color:var(--inverse);background:linear-gradient(rgba(74,11,23,.96),rgba(74,11,23,.96)),var(--marble) center/900px;outline:1px solid var(--gold);outline-offset:-12px}
+.count-card .meta{color:var(--gold)}
+.count-card h2{color:var(--inverse);margin:0 0 clamp(30px,4vw,48px)}
+.countdown .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:760px;margin:0 auto}
+.countdown .timer>div{padding:6px 4px;border-left:1px solid rgba(184,151,90,.5)}
+.countdown .timer>div:first-child{border-left:0}
+.timer strong{font:500 clamp(40px,5.4vw,76px)/1 var(--display);letter-spacing:0;color:#f1dfba}
+.timer span{margin-top:12px;font-size:11px;letter-spacing:.2em;color:var(--gold)}
+@media(max-width:700px){
+  .countdown .timer{grid-template-columns:repeat(4,1fr)}
+  .timer strong{font-size:clamp(28px,8.4vw,38px)}
+  .timer span{font-size:9px;letter-spacing:.12em}
+  .save-card:before{width:44vw;left:-44px;top:-46px}
+  .save-row{gap:12px}
+}
 
 /* ---------- Cronograma: los íconos de la Muestra 1, en dorado y vino ---------- */
 .schedule-list:before,.schedule-list i{background:#d9cdc0}
