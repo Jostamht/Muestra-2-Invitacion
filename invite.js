@@ -12,9 +12,9 @@
 */
 window.INVITE = {
   /* ---------- 1. Pareja y fecha ---------- */
-  bride: 'Novia',
-  groom: 'Novio',
-  initials: 'N + N',
+  bride: 'Lucía',
+  groom: 'Mateo',
+  initials: 'L + M',
 
   // Fecha y hora de la ceremonia (con zona horaria) y duración total de la fiesta.
   // Pasadas esas horas la invitación cierra la confirmación y cambia la cuenta regresiva por un mensaje de gracias.
@@ -40,8 +40,8 @@ window.INVITE = {
 
   /* ---------- 3. Familias ---------- */
   families: {
-    bride: { title: 'Padres de la novia', lines: ['Padre de la novia', 'Madre de la novia'] },
-    groom: { title: 'Padres del novio', lines: ['Padre del novio', 'Madre del novio'] }
+    bride: { title: 'Padres de la novia', lines: ['Ramiro Vega', 'Silvia Prado'] },
+    groom: { title: 'Padres del novio', lines: ['Óscar Campos', 'Gloria Nava'] }
   },
 
   /* ---------- 4. Lugares ----------
@@ -51,8 +51,8 @@ window.INVITE = {
   ceremony: {
     show: true,
     title: 'Ceremonia religiosa',
-    place: 'Iglesia de Ejemplo',
-    address: 'Av. Ejemplo 123, La Paz',
+    place: 'Capilla del Rosedal',
+    address: 'Av. Las Rosas 85, La Paz',
     mapUrl: 'https://maps.google.com',
     mapText: 'Ver en el mapa',
     mapImage: ''
@@ -60,8 +60,8 @@ window.INVITE = {
   reception: {
     show: true,
     title: 'Recepción',
-    place: 'Salón de Ejemplo',
-    address: 'Calle Ejemplo 456, La Paz',
+    place: 'Casa Rosedal',
+    address: 'Av. Las Rosas 110, La Paz',
     mapUrl: 'https://maps.google.com',
     mapText: 'Ver en el mapa',
     mapImage: ''
@@ -139,7 +139,7 @@ window.INVITE = {
   zoom: {
     show: true,
     id: '123 456 7890',
-    password: 'ejemplo'
+    password: 'boda2027'
   },
 
   /* ---------- 9. Vista previa al compartir el enlace ----------
